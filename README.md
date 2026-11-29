@@ -100,6 +100,34 @@ They work together: the keep-alive makes cold resumes cheaper, and the plugin co
 
 Detection follows Claude Code's code and user reports; it has not been tested on an account with the keep-alive on.
 
+## Standalone skill
+
+This branch also carries Cache Warmer as one agent skill, [`skills/cache-warmer`](skills/cache-warmer): a `SKILL.md` and three self-contained scripts, with no plugin, hook or monitor. It is for setups where you would rather not install a plugin. With the plugin installed you do not need it, and in Codex the two should not share a session: the plugin's hook would summarize the skill's run as well.
+
+Copy the folder to where your agent reads skills:
+
+| Agent | Folder |
+|---|---|
+| Claude Code | `~/.claude/skills/cache-warmer`, or `.claude/skills/cache-warmer` in a project |
+| Codex | `~/.agents/skills/cache-warmer`, or `.agents/skills/cache-warmer` in a repository |
+
+It needs Node.js 22 or later. Claude Code has to be an interactive session with scheduled tasks (the CronCreate tool); Codex needs a GPT-6 series model.
+
+| Claude Code | Codex | Action |
+|---|---|---|
+| `/cache-warmer` | `$cache-warmer` | Show cache expiry, refresh and cold-resume cost, and the break-even point |
+| `/cache-warmer 2h` | `$cache-warmer 2h` | Keep warm for the stated time if it pays off |
+| Any message | Any message, or Esc | Stop early |
+| Ask how the run went | Ask how the run went | Summarize the run's cost and savings |
+
+`--grace`, `--force` and `--no-awake` work as above. In Claude Code you can also ask in your own words, such as "keep this session warm for two hours".
+
+It differs from the plugin in three ways:
+
+- In Claude Code every refresh is scheduled when the run starts, as a one-shot task, 48 at most. Scheduling takes two requests of its own, which the estimate counts.
+- Refreshes are not verified one by one, and the summary comes when you ask for it, not on your return.
+- There is no dashboard, and the prices are a table inside the scripts, updated with this branch.
+
 ## Limitations
 
 - Nothing runs while the computer sleeps. The plugin blocks idle sleep, not lid-close sleep.

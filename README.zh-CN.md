@@ -100,6 +100,34 @@ codex plugin add cache-warmer@cache-warmer
 
 识别方式依据 Claude Code 的代码和用户报告，尚未在开启续期的账号上实测。
 
+## 单独的 skill
+
+这个分支还带着 skill 形式的 Cache Warmer：[`skills/cache-warmer`](skills/cache-warmer)，一个 `SKILL.md` 加三个互不依赖的脚本，不需要插件、hook 和 monitor。它给不想安装插件的环境用。装了插件就不需要它；在 Codex 里两者不要用在同一个会话：插件的 hook 会把 skill 的保温也总结一遍。
+
+把这个文件夹复制到 agent 读取 skill 的位置：
+
+| Agent | 位置 |
+|---|---|
+| Claude Code | `~/.claude/skills/cache-warmer`，或项目里的 `.claude/skills/cache-warmer` |
+| Codex | `~/.agents/skills/cache-warmer`，或仓库里的 `.agents/skills/cache-warmer` |
+
+需要 Node.js 22 或更新版本。Claude Code 要是带定时任务（CronCreate 工具）的交互式会话；Codex 需要 GPT-6 系列模型。
+
+| Claude Code | Codex | 作用 |
+|---|---|---|
+| `/cache-warmer` | `$cache-warmer` | 显示 cache 到期时间、刷新与冷启动的花费和持平点 |
+| `/cache-warmer 2h` | `$cache-warmer 2h` | 划算的话，在声明的时间内保温 |
+| 任意消息 | 任意消息，或 Esc | 提前停止 |
+| 问一句这次保温怎么样 | 问一句这次保温怎么样 | 总结这次保温的花费和节省 |
+
+`--grace`、`--force`、`--no-awake` 的用法同上。在 Claude Code 里也可以直接用自己的话说，比如「离开两小时，帮我把这个会话保温」。
+
+它和插件有三点不同：
+
+- 在 Claude Code 里，全部刷新在开始时一次排成一次性定时任务，最多 48 个。排任务本身要两次请求，预估里已经算上。
+- 不逐次校验刷新是否命中；总结要你问了才给，不会在你回来时自动显示。
+- 没有 dashboard；价格是写在脚本里的一张表，随这个分支更新。
+
 ## 限制
 
 - 电脑休眠时不运行。插件能阻止空闲休眠，不能阻止合盖休眠。
