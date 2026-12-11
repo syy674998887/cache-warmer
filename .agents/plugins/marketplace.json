@@ -1,7 +1,7 @@
 {
   "name": "cache-warmer",
   "interface": {
-    "displayName": "Cache Warmer"
+    "displayName": "cache-warmer"
   },
   "plugins": [
     {

@@ -1,7 +1,7 @@
 {
   "name": "cache-warmer",
-  "displayName": "Cache Warmer",
-  "version": "0.2.5",
+  "displayName": "cache-warmer",
+  "version": "0.2.6",
   "description": "Keep this session's prompt cache warm while you are away, only when it costs less than a cold resume.",
   "author": {
     "name": "Untargetable",

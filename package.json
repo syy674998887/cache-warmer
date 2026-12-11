@@ -1,6 +1,6 @@
 {
   "name": "cache-warmer",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "private": true,
   "license": "MIT",
   "description": "Claude Code / Codex plugins that keep a long-context session's prompt cache warm while you are away, only when it pays off.",
